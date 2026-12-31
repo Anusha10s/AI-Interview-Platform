@@ -1,0 +1,19 @@
+# Disable directory browsing
+Options -Indexes
+
+# Protect sensitive configuration files and environment templates
+<FilesMatch "^(\.env|\.env\.example|\.git|composer\.(json|lock)|error\.log)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect database folder from direct browser viewing
+RewriteEngine On
+RewriteRule ^database/ - [F,L]
+
+# Prevent Clickjacking & MIME-type sniffing
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
